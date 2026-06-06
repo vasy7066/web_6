@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body <% if (user) { %>data-user-logged-in="true"<% } %>>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">
+          <a href="/">🛒 Интернет-магазин</a>
+        </h1>
+        <nav class="nav">
+          <a href="/" class="nav-link">Главная</a>
+          <a href="/products" class="nav-link">Все товары</a>
+          <% if (user) { %>
+            <a href="/cart" class="nav-link cart-count">
+              🛒 Корзина <span class="count" style="<%= cartCount > 0 ? '' : 'display:none' %>"><%= cartCount %></span>
+            </a>
+            <span class="nav-link">Привет, <%= user.name %>!</span>
+            <a href="/logout" class="nav-link">Выход</a>
+          <% } else { %>
+            <a href="/cart" class="nav-link">🛒 Корзина</a>
+            <a href="/login" class="nav-link">Вход</a>
+            <a href="/register" class="nav-link">Регистрация</a>
+          <% } %>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <nav class="breadcrumbs">
+        <a href="/">Главная</a>
+        <span class="separator">/</span>
+        <a href="/products">Товары</a>
+        <span class="separator">/</span>
+        <span><%= category.name %></span>
+      </nav>
+
+      <div class="page-header category-header">
+        <div class="category-icon-large"><%= category.icon %></div>
+        <div>
+          <h2 class="page-title"><%= category.name %></h2>
+          <p class="page-description"><%= category.description %></p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-links">
+          <a href="/products" class="filter-link">Все</a>
+          <% categories.forEach(cat => { %>
+            <a href="/category/<%= cat.id %>" class="filter-link <%= cat.id === category.id ? 'active' : '' %>"><%= cat.name %></a>
+          <% }); %>
+        </div>
+      </div>
+
+      <% if (products.length > 0) { %>
+        <div class="products-grid">
+          <% products.forEach(product => { %>
+            <article class="product-card">
+              <a href="/product/<%= product.id %>" class="product-link">
+                <div class="product-image">
+                  <img src="<%= product.image %>" alt="<%= product.name %>">
+                </div>
+                <div class="product-info">
+                  <h3 class="product-name"><%= product.name %></h3>
+                  <p class="product-description"><%= product.shortDescription %></p>
+                  <div class="product-footer">
+                    <span class="product-price"><%= product.price.toLocaleString('ru-RU') %> ₽</span>
+                    <% if (product.inStock) { %>
+                      <span class="product-stock in-stock">В наличии</span>
+                    <% } else { %>
+                      <span class="product-stock out-of-stock">Нет в наличии</span>
+                    <% } %>
+                  </div>
+                </div>
+              </a>
+              <div class="product-card-actions">
+                <% if (user) { %>
+                  <button 
+                    type="button" 
+                    class="btn btn-primary btn-sm ajax-add-to-cart" 
+                    onclick="addToCartAjax(<%= product.id %>)"
+                    <%= !product.inStock ? 'disabled' : '' %>
+                  >
+                    🛒 В корзину
+                  </button>
+                <% } else { %>
+                  <a href="/login" class="btn btn-primary btn-sm">
+                    🛒 Войдите чтобы купить
+                  </a>
+                <% } %>
+                <button 
+                  type="button" 
+                  class="btn btn-secondary btn-sm quick-view-btn" 
+                  onclick="quickViewProduct(<%= product.id %>)"
+                >
+                  👁️ Быстрый просмотр
+                </button>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <p>В этой категории пока нет товаров.</p>
+          <a href="/products" class="btn btn-primary">Посмотреть все товары</a>
+        </div>
+      <% } %>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Интернет-магазин. Server-Side Rendering Example.</p>
+    </div>
+  </footer>
+  
+  <script src="/js/cart.js"></script>
+  <script src="/js/quick-view.js"></script>
+</body>
+</html>

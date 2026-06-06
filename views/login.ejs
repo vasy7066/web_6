@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">
+          <a href="/">🛒 Интернет-магазин</a>
+        </h1>
+        <nav class="nav">
+          <a href="/" class="nav-link">Главная</a>
+          <a href="/products" class="nav-link">Все товары</a>
+          <% if (user) { %>
+            <a href="/cart" class="nav-link">
+              🛒 Корзина <% if (cartCount > 0) { %>(<%= cartCount %>)<% } %>
+            </a>
+            <span class="nav-link">Привет, <%= user.name %>!</span>
+            <a href="/logout" class="nav-link">Выход</a>
+          <% } else { %>
+            <a href="/login" class="nav-link active">Вход</a>
+            <a href="/register" class="nav-link">Регистрация</a>
+          <% } %>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="auth-page">
+        <div class="auth-form-container">
+          <h2 class="auth-title">Вход</h2>
+          
+          <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+          <% } %>
+          
+          <form method="POST" action="/login" class="auth-form">
+            <div class="form-group">
+              <label for="email">Email:</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="password">Пароль:</label>
+              <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">Войти</button>
+          </form>
+          
+          <p class="auth-link">
+            Нет аккаунта? <a href="/register">Зарегистрироваться</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Интернет-магазин. Server-Side Rendering Example.</p>
+    </div>
+  </footer>
+</body>
+</html>

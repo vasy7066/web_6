@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body <% if (user) { %>data-user-logged-in="true"<% } %>>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">
+          <a href="/">🛒 Интернет-магазин</a>
+        </h1>
+        <nav class="nav">
+          <a href="/" class="nav-link">Главная</a>
+          <a href="/products" class="nav-link">Все товары</a>
+          <% if (user) { %>
+            <a href="/cart" class="nav-link cart-count">
+              🛒 Корзина <span class="count" style="<%= cartCount > 0 ? '' : 'display:none' %>"><%= cartCount %></span>
+            </a>
+            <span class="nav-link">Привет, <%= user.name %>!</span>
+            <a href="/logout" class="nav-link">Выход</a>
+          <% } else { %>
+            <a href="/cart" class="nav-link">🛒 Корзина</a>
+            <a href="/login" class="nav-link">Вход</a>
+            <a href="/register" class="nav-link">Регистрация</a>
+          <% } %>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <nav class="breadcrumbs">
+        <a href="/">Главная</a>
+        <span class="separator">/</span>
+        <a href="/products">Товары</a>
+        <span class="separator">/</span>
+        <a href="/category/<%= category.id %>"><%= category.name %></a>
+        <span class="separator">/</span>
+        <span><%= product.name %></span>
+      </nav>
+
+      <div class="product-detail">
+        <div class="product-detail-image">
+          <img src="<%= product.image %>" alt="<%= product.name %>">
+        </div>
+        
+        <div class="product-detail-info">
+          <h1 class="product-detail-title"><%= product.name %></h1>
+          
+          <div class="product-detail-meta">
+            <span class="product-category-badge">
+              <%= category.icon %> <%= category.name %>
+            </span>
+            <% if (product.inStock) { %>
+              <span class="product-stock in-stock">✓ В наличии</span>
+            <% } else { %>
+              <span class="product-stock out-of-stock">✗ Нет в наличии</span>
+            <% } %>
+          </div>
+
+          <div class="product-detail-price">
+            <%= product.price.toLocaleString('ru-RU') %> ₽
+          </div>
+
+          <div class="product-detail-description">
+            <h3>Описание</h3>
+            <p><%= product.description %></p>
+          </div>
+
+          <div class="product-specifications">
+            <h3>Характеристики</h3>
+            <table class="specs-table">
+              <% Object.entries(product.specifications).forEach(([key, value]) => { %>
+                <tr>
+                  <td class="spec-key"><%= key %></td>
+                  <td class="spec-value"><%= value %></td>
+                </tr>
+              <% }); %>
+            </table>
+          </div>
+
+          <div class="product-actions">
+            <% if (user) { %>
+              <button 
+                type="button" 
+                class="btn btn-primary btn-large ajax-add-to-cart" 
+                onclick="addToCartAjax(<%= product.id %>)"
+                <%= !product.inStock ? 'disabled' : '' %>
+              >
+                🛒 Добавить в корзину
+              </button>
+            <% } else { %>
+              <a href="/login" class="btn btn-primary btn-large">
+                🛒 Войдите чтобы купить
+              </a>
+            <% } %>
+            <a href="/category/<%= category.id %>" class="btn btn-secondary">
+              Другие товары из категории
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Интернет-магазин. Server-Side Rendering Example.</p>
+    </div>
+  </footer>
+  
+  <script src="/js/cart.js"></script>
+</body>
+</html>

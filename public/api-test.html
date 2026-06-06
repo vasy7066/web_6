@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестирование API</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #3b82f6;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    button.danger {
+      background: #ef4444;
+    }
+
+    button.danger:hover {
+      background: #dc2626;
+    }
+
+    input, select {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .result {
+      background: #1f2937;
+      color: #10b981;
+      padding: 15px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 13px;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .result.error {
+      color: #ef4444;
+    }
+
+    label {
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .info {
+      background: #eff6ff;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      border-left: 4px solid #3b82f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Тестирование REST API</h1>
+
+    <div class="info">
+      <strong>Инструкция:</strong> Нажимайте на кнопки для отправки запросов к API. Результаты будут отображаться ниже каждой секции.
+    </div>
+
+    <!-- Аутентификация -->
+    <div class="section">
+      <h2>👤 Аутентификация</h2>
+      
+      <div class="input-group">
+        <label>Имя:</label>
+        <input type="text" id="regName" placeholder="Иван" value="Тест">
+        <label>Email:</label>
+        <input type="email" id="regEmail" placeholder="test@test.ru" value="test@test.ru">
+        <label>Пароль:</label>
+        <input type="password" id="regPassword" placeholder="123456" value="123456">
+        <button onclick="register()">Регистрация</button>
+      </div>
+
+      <div class="input-group">
+        <label>Email:</label>
+        <input type="email" id="loginEmail" placeholder="test@test.ru" value="test@test.ru">
+        <label>Пароль:</label>
+        <input type="password" id="loginPassword" placeholder="123456" value="123456">
+        <button onclick="login()">Вход</button>
+      </div>
+
+      <div class="buttons">
+        <button onclick="getMe()">Текущий пользователь</button>
+        <button onclick="logout()" class="danger">Выход</button>
+      </div>
+
+      <div id="authResult" class="result"></div>
+    </div>
+
+    <!-- Товары -->
+    <div class="section">
+      <h2>🛍️ Товары</h2>
+      
+      <div class="buttons">
+        <button onclick="getProducts()">Все товары</button>
+        <button onclick="getProduct(1)">Товар #1</button>
+        <button onclick="getProduct(5)">Товар #5</button>
+        <button onclick="getProduct(999)">Товар #999 (ошибка)</button>
+      </div>
+
+      <div id="productsResult" class="result"></div>
+    </div>
+
+    <!-- Категории -->
+    <div class="section">
+      <h2>📂 Категории</h2>
+      
+      <div class="buttons">
+        <button onclick="getCategories()">Все категории</button>
+        <button onclick="getCategoryProducts(1)">Товары категории #1</button>
+        <button onclick="getCategoryProducts(2)">Товары категории #2</button>
+        <button onclick="getCategoryProducts(999)">Категория #999 (ошибка)</button>
+      </div>
+
+      <div id="categoriesResult" class="result"></div>
+    </div>
+
+    <!-- Корзина -->
+    <div class="section">
+      <h2>🛒 Корзина</h2>
+      
+      <div class="input-group">
+        <label>Product ID:</label>
+        <input type="number" id="cartProductId" value="1" min="1">
+        <label>Количество:</label>
+        <input type="number" id="cartQuantity" value="1" min="1">
+        <button onclick="addToCart()">Добавить в корзину</button>
+      </div>
+
+      <div class="input-group">
+        <label>Product ID для обновления:</label>
+        <input type="number" id="updateProductId" value="1" min="1">
+        <label>Новое количество:</label>
+        <input type="number" id="updateQuantity" value="3" min="1">
+        <button onclick="updateCartItem()">Обновить количество</button>
+      </div>
+
+      <div class="buttons">
+        <button onclick="getCart()">Получить корзину</button>
+        <button onclick="deleteCartItem(1)">Удалить товар #1</button>
+        <button onclick="clearCart()" class="danger">Очистить корзину</button>
+      </div>
+
+      <div id="cartResult" class="result"></div>
+    </div>
+  </div>
+
+  <script>
+    // Функция для отправки запроса
+    async function apiRequest(method, url, body = null) {
+      const options = {
+        method: method,
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include' // Важно для сессий
+      };
+
+      if (body) {
+        options.body = JSON.stringify(body);
+      }
+
+      try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        
+        return {
+          status: response.status,
+          ok: response.ok,
+          data: data
+        };
+      } catch (error) {
+        return {
+          status: 0,
+          ok: false,
+          data: { error: error.message }
+        };
+      }
+    }
+
+    // Вывод результата
+    function showResult(elementId, result) {
+      const element = document.getElementById(elementId);
+      const statusClass = result.ok ? 'success' : 'error';
+      const statusText = result.ok ? `✓ ${result.status}` : `✗ ${result.status}`;
+      
+      element.className = 'result ' + (result.ok ? '' : 'error');
+      element.innerHTML = `<span class="status ${statusClass}">${statusText}</span>\n\n` + 
+                          JSON.stringify(result.data, null, 2);
+    }
+
+    // === Аутентификация ===
+    
+    async function register() {
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      
+      const result = await apiRequest('POST', '/api/auth/register', { name, email, password });
+      showResult('authResult', result);
+    }
+
+    async function login() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      const result = await apiRequest('POST', '/api/auth/login', { email, password });
+      showResult('authResult', result);
+    }
+
+    async function logout() {
+      const result = await apiRequest('POST', '/api/auth/logout');
+      showResult('authResult', result);
+    }
+
+    async function getMe() {
+      const result = await apiRequest('GET', '/api/auth/me');
+      showResult('authResult', result);
+    }
+
+    // === Товары ===
+    
+    async function getProducts() {
+      const result = await apiRequest('GET', '/api/products');
+      showResult('productsResult', result);
+    }
+
+    async function getProduct(id) {
+      const result = await apiRequest('GET', `/api/products/${id}`);
+      showResult('productsResult', result);
+    }
+
+    // === Категории ===
+    
+    async function getCategories() {
+      const result = await apiRequest('GET', '/api/categories');
+      showResult('categoriesResult', result);
+    }
+
+    async function getCategoryProducts(id) {
+      const result = await apiRequest('GET', `/api/categories/${id}/products`);
+      showResult('categoriesResult', result);
+    }
+
+    // === Корзина ===
+    
+    async function getCart() {
+      const result = await apiRequest('GET', '/api/cart');
+      showResult('cartResult', result);
+    }
+
+    async function addToCart() {
+      const productId = parseInt(document.getElementById('cartProductId').value);
+      const quantity = parseInt(document.getElementById('cartQuantity').value);
+      
+      const result = await apiRequest('POST', '/api/cart/items', { productId, quantity });
+      showResult('cartResult', result);
+    }
+
+    async function updateCartItem() {
+      const productId = parseInt(document.getElementById('updateProductId').value);
+      const quantity = parseInt(document.getElementById('updateQuantity').value);
+      
+      const result = await apiRequest('PUT', `/api/cart/items/${productId}`, { quantity });
+      showResult('cartResult', result);
+    }
+
+    async function deleteCartItem(productId) {
+      const result = await apiRequest('DELETE', `/api/cart/items/${productId}`);
+      showResult('cartResult', result);
+    }
+
+    async function clearCart() {
+      const result = await apiRequest('DELETE', '/api/cart/clear');
+      showResult('cartResult', result);
+    }
+  </script>
+</body>
+</html>

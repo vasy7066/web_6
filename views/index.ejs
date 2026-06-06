@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body <% if (user) { %>data-user-logged-in="true"<% } %>>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">
+          <a href="/">🛒 Интернет-магазин</a>
+        </h1>
+        <nav class="nav">
+          <a href="/" class="nav-link active">Главная</a>
+          <a href="/products" class="nav-link">Все товары</a>
+          <% if (user) { %>
+            <a href="/cart" class="nav-link cart-count">
+              🛒 Корзина <span class="count" style="<%= cartCount > 0 ? '' : 'display:none' %>"><%= cartCount %></span>
+            </a>
+            <span class="nav-link">Привет, <%= user.name %>!</span>
+            <a href="/logout" class="nav-link">Выход</a>
+          <% } else { %>
+            <a href="/cart" class="nav-link">🛒 Корзина</a>
+            <a href="/login" class="nav-link">Вход</a>
+            <a href="/register" class="nav-link">Регистрация</a>
+          <% } %>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <section class="hero">
+        <h2 class="hero-title">Добро пожаловать в наш интернет-магазин!</h2>
+        <p class="hero-description">Выберите категорию товаров или просмотрите весь каталог</p>
+      </section>
+
+      <section class="categories-section">
+        <h2 class="section-title">Категории товаров</h2>
+        <div class="categories-grid">
+          <% categories.forEach(category => { %>
+            <a href="/category/<%= category.id %>" class="category-card">
+              <div class="category-icon"><%= category.icon %></div>
+              <h3 class="category-name"><%= category.name %></h3>
+              <p class="category-description"><%= category.description %></p>
+            </a>
+          <% }); %>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <a href="/products" class="btn btn-primary btn-large">Посмотреть все товары</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Интернет-магазин. Server-Side Rendering Example.</p>
+    </div>
+  </footer>
+  
+  <script src="/js/cart.js"></script>
+</body>
+</html>

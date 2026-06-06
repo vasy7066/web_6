@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body <% if (user) { %>data-user-logged-in="true"<% } %>>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">
+          <a href="/">🛒 Интернет-магазин</a>
+        </h1>
+        <nav class="nav">
+          <a href="/" class="nav-link">Главная</a>
+          <a href="/products" class="nav-link">Все товары</a>
+          <% if (user) { %>
+            <a href="/cart" class="nav-link active cart-count">
+              🛒 Корзина <span class="count" style="<%= cartCount > 0 ? '' : 'display:none' %>"><%= cartCount %></span>
+            </a>
+            <span class="nav-link">Привет, <%= user.name %>!</span>
+            <a href="/logout" class="nav-link">Выход</a>
+          <% } else { %>
+            <a href="/cart" class="nav-link active cart-count">
+              🛒 Корзина <span class="count" style="<%= cartCount > 0 ? '' : 'display:none' %>"><%= cartCount %></span>
+            </a>
+            <a href="/login" class="nav-link">Вход</a>
+            <a href="/register" class="nav-link">Регистрация</a>
+          <% } %>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-header">
+        <h2 class="page-title">Корзина</h2>
+      </div>
+
+      <% if (cartItems.length === 0) { %>
+        <div class="empty-state">
+          <p>Ваша корзина пуста</p>
+          <a href="/products" class="btn btn-primary">Перейти к покупкам</a>
+        </div>
+      <% } else { %>
+        <div class="cart-content">
+          <div class="cart-items">
+            <% cartItems.forEach(item => { %>
+              <div class="cart-item" data-product-id="<%= item.productId %>">
+                <div class="cart-item-image">
+                  <img src="<%= item.product.image %>" alt="<%= item.product.name %>">
+                </div>
+                <div class="cart-item-info">
+                  <h3 class="cart-item-name">
+                    <a href="/product/<%= item.product.id %>"><%= item.product.name %></a>
+                  </h3>
+                  <p class="cart-item-price"><%= item.product.price.toLocaleString('ru-RU') %> ₽</p>
+                </div>
+                <div class="cart-item-quantity">
+                  <div class="quantity-controls">
+                    <button 
+                      type="button" 
+                      class="quantity-btn" 
+                      onclick="decreaseQuantity(<%= item.productId %>, <%= item.quantity %>)"
+                      <%= item.quantity <= 1 ? 'disabled' : '' %>
+                    >
+                      −
+                    </button>
+                    <span class="quantity-value"><%= item.quantity %></span>
+                    <button 
+                      type="button" 
+                      class="quantity-btn" 
+                      onclick="increaseQuantity(<%= item.productId %>, <%= item.quantity %>)"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="cart-item-total">
+                  <strong><%= item.totalPrice.toLocaleString('ru-RU') %> ₽</strong>
+                </div>
+                <div class="cart-item-remove">
+                  <button 
+                    type="button" 
+                    class="btn-remove" 
+                    onclick="removeFromCart(<%= item.productId %>)"
+                    title="Удалить товар"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+
+          <div class="cart-summary">
+            <div class="cart-total">
+              <h3>Итого:</h3>
+              <p class="cart-total-price"><%= totalSum.toLocaleString('ru-RU') %> ₽</p>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="clearCart()">Очистить корзину</button>
+            <a href="/products" class="btn btn-primary btn-large">Продолжить покупки</a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Интернет-магазин. Server-Side Rendering Example.</p>
+    </div>
+  </footer>
+  
+  <script src="/js/cart.js"></script>
+</body>
+</html>

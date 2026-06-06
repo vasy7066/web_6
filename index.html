@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Интернет-магазин - Server-Side Rendering</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+      .container {
+        background: white;
+        padding: 50px;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      }
+      h1 { color: #3b82f6; margin-bottom: 10px; font-size: 2.5em; }
+      .subtitle { color: #64748b; font-size: 1.2em; margin-bottom: 30px; }
+      .info { background: #eff6ff; padding: 25px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #3b82f6; }
+      .warning { background: #fef3c7; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b; }
+      code { background: #1f2937; color: #10b981; padding: 3px 8px; border-radius: 4px; font-size: 0.9em; }
+      a { color: #3b82f6; text-decoration: none; font-weight: 600; }
+      a:hover { text-decoration: underline; }
+      ol, ul { line-height: 1.8; }
+      .features { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+      .feature { background: #f8fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0; }
+      .btn {
+        display: inline-block;
+        background: #3b82f6;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 20px;
+      }
+      .btn:hover {
+        background: #2563eb;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🛒 Интернет-магазин</h1>
+      <p class="subtitle">Практическая работа: Server-Side Rendering</p>
+      
+      <div class="info">
+        <h2>📋 О проекте</h2>
+        <p>Это полнофункциональное веб-приложение витрины интернет-магазина с <strong>Server-Side Rendering (SSR)</strong>, реализованное на Node.js с использованием Express и шаблонизатора EJS.</p>
+      </div>
+      
+      <div class="warning">
+        <h3>⚠️ Важно: Это SSR приложение</h3>
+        <p>Данный проект <strong>НЕ использует</strong> React, REST API или клиентские скрипты для рендеринга. Весь HTML генерируется на сервере согласно требованиям задания.</p>
+      </div>
+      
+      <h2>🚀 Запуск приложения:</h2>
+      <ol>
+        <li>Выполните сборку: <code>node build-ssr.js</code></li>
+        <li>Перейдите в папку dist: <code>cd dist</code></li>
+        <li>Запустите сервер: <code>node server.js</code></li>
+        <li>Откройте в браузере: <code>http://localhost:3000</code></li>
+      </ol>
+      
+      <h2>📄 Реализованные страницы:</h2>
+      <ul>
+        <li><strong>GET /</strong> - Главная страница с категориями товаров</li>
+        <li><strong>GET /products</strong> - Список всех товаров</li>
+        <li><strong>GET /category/:id</strong> - Товары выбранной категории</li>
+        <li><strong>GET /product/:id</strong> - Детальная информация о товаре</li>
+        <li><strong>404</strong> - Страница ошибки для несуществующих маршрутов</li>
+      </ul>
+      
+      <h2>✅ Выполненные требования:</h2>
+      <div class="features">
+        <div class="feature">✅ Server-Side Rendering</div>
+        <div class="feature">✅ Маршрутизация Express</div>
+        <div class="feature">✅ Шаблонизатор EJS</div>
+        <div class="feature">✅ Данные из JSON</div>
+        <div class="feature">✅ Адаптивный дизайн</div>
+        <div class="feature">✅ Обработка 404</div>
+        <div class="feature">✅ Хлебные крошки</div>
+        <div class="feature">✅ Фильтры категорий</div>
+      </div>
+      
+      <h2>🗂 Структура данных:</h2>
+      <ul>
+        <li><code>data/categories.json</code> - 4 категории товаров</li>
+        <li><code>data/products.json</code> - 15 товаров с полными характеристиками</li>
+        <li><code>views/*.ejs</code> - EJS шаблоны для всех страниц</li>
+        <li><code>public/css/style.css</code> - Адаптивные стили</li>
+      </ul>
+      
+      <h2>🎨 Особенности реализации:</h2>
+      <ul>
+        <li>Полностью готовый HTML при просмотре исходного кода страницы</li>
+        <li>Нет пустых контейнеров, заполняемых JavaScript</li>
+        <li>SEO-оптимизированный контент</li>
+        <li>Корректная обработка несуществующих ID товаров и категорий</li>
+        <li>Адаптивная верстка с использованием CSS Grid и Flexbox</li>
+        <li>Единообразный дизайн всех страниц</li>
+      </ul>
+      
+      <a href="#" class="btn" onclick="alert('Запустите сборку командой: node build-ssr.js'); return false;">Начать работу</a>
+    </div>
+  </body>
+</html>
